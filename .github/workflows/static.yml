@@ -8,11 +8,11 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: portfolio-pages
+  group: portfolio-pages-static
   cancel-in-progress: false
 jobs:
   deploy:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-slim
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -26,3 +26,4 @@ jobs:
           path: .
       - id: deployment
         uses: actions/deploy-pages@v4
+
